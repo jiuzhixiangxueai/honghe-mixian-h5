@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>一碗米线的来路 · 红河州2026年网评大赛</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<style>
+  :root{
+    --paper:#F4F0E6;
+    --paper2:#E9E2D2;
+    --ink:#1C1B18;
+    --ink2:#5A564C;
+    --red:#B5342A;
+    --green:#2F4F3E;
+    --line:rgba(28,27,24,.16);
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:#DCD6C8;
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    position:relative;
+    max-width:430px;
+    margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--paper);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 0 0 1px rgba(0,0,0,.06);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.55), transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(214,203,180,.5), transparent 52%);
+  }
+  /* ===== 顶部栏 ===== */
+  .head{
+    position:sticky;top:0;z-index:9;
+    background:var(--paper);
+    padding:12px 20px 0;
+  }
+  .head-line{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:10px;letter-spacing:.14em;color:var(--ink2);
+    padding-bottom:9px;
+  }
+  .head-line .p{
+    font-family:var(--mono);letter-spacing:.06em;
+  }
+  .prog{height:2px;background:rgba(28,27,24,.12)}
+  .prog i{display:block;height:100%;background:var(--red);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+
+  /* ===== 舞台 ===== */
+  .stage{
+    flex:1;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding:26px 22px 18px;
+  }
+  .screen{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* ===== 文字 ===== */
+  .kicker{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10px;letter-spacing:.16em;color:var(--ink2);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:22px;
+  }
+  h1.title{
+    font-family:"Noto Serif SC",serif;
+    font-weight:900;
+    font-size:52px;
+    line-height:1.05;
+    letter-spacing:-.02em;
+    margin:0 0 14px;
+  }
+  .sub{
+    font-size:13px;color:var(--ink2);letter-spacing:.06em;margin:0 0 20px;
+  }
+  .hr{height:1px;background:var(--line);margin:20px 0}
+  .hr-d{border-top:1px dashed var(--line);margin:18px 0}
+
+  .h2{
+    font-family:"Noto Serif SC",serif;
+    font-weight:700;font-size:30px;line-height:1.25;
+    margin:0 0 16px;letter-spacing:-.01em;
+  }
+  .lead{font-size:14px;line-height:1.85;color:var(--ink);margin:0 0 16px}
+  .body{font-size:13.5px;line-height:2;color:var(--ink);margin:0 0 14px;text-align:justify}
+  .small{font-size:11px;line-height:1.7;color:var(--ink2)}
+
+  .sec-head{
+    display:flex;align-items:baseline;gap:10px;
+    font-family:var(--mono);font-size:11px;color:var(--red);
+    letter-spacing:.1em;margin-bottom:10px;
+  }
+  .sec-head .en{color:var(--ink2);font-size:9.5px;letter-spacing:.18em}
+
+  /* ===== 信息表 ===== */
+  .info{border-top:1px solid var(--ink);}
+  .row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:9px 0;border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .row .k{color:var(--ink2);letter-spacing:.08em;flex:0 0 auto}
+  .row .v{font-family:var(--mono);text-align:right;letter-spacing:.02em}
+  .row.em .v{color:var(--red);font-weight:700}
+
+  /* ===== 条形码 / 印章 ===== */
+  .barcode-wrap{display:flex;align-items:flex-end;gap:12px;margin-top:26px}
+  .barcode{
+    flex:1;height:44px;
+    background:repeating-linear-gradient(90deg,
+      var(--ink) 0 1px, transparent 1px 3px,
+      var(--ink) 3px 6px, transparent 6px 8px,
+      var(--ink) 8px 9px, transparent 9px 13px,
+      var(--ink) 13px 15px, transparent 15px 17px);
+    opacity:.88;
+  }
+  .barcode-num{
+    font-family:var(--mono);font-size:9px;letter-spacing:.26em;color:var(--ink2);
+    margin-top:6px;
+  }
+  .seal{
+    width:62px;height:62px;flex:0 0 auto;
+    border:2px solid var(--red);border-radius:3px;
+    color:var(--red);font-family:"Noto Serif SC",serif;
+    font-size:12px;line-height:1.15;letter-spacing:.12em;
+    display:grid;place-items:center;text-align:center;
+    transform:rotate(-7deg);opacity:.9;
+    margin-bottom:4px;
+  }
+
+  /* ===== 卡片 ===== */
+  .card{
+    display:block;width:100%;text-align:left;
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 15px;margin-bottom:10px;
+    font-family:inherit;color:inherit;cursor:pointer;
+    transition:.22s;
+    position:relative;
+  }
+  .card:active{transform:scale(.985)}
+  .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .card-name{
+    font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;letter-spacing:.01em;
+  }
+  .card-meta{font-family:var(--mono);font-size:10px;color:var(--ink2);flex:0 0 auto}
+  .card-desc{display:block;font-size:11.5px;color:var(--ink2);line-height:1.7;margin-bottom:9px}
+  .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    font-size:9.5px;letter-spacing:.06em;color:var(--green);
+    border:1px solid rgba(47,79,62,.35);padding:2px 6px;border-radius:1px;
+  }
+  .card.on{
+    border-color:var(--ink);
+    background:rgba(28,27,24,.035);
+    box-shadow:3px 3px 0 rgba(28,27,24,.9);
+  }
+  .card.on::after{
+    content:"✓";
+    position:absolute;right:14px;bottom:12px;
+    font-size:13px;color:var(--red);font-family:var(--mono);
+  }
+
+  /* ===== 底部 ===== */
+  .foot{
+    padding:12px 22px calc(16px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--paper) 62%, rgba(244,240,230,0));
+    border-top:1px solid transparent;
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:15px 16px;border:none;border-radius:2px;
+    background:var(--ink);color:var(--paper);
+    font-family:inherit;font-size:14px;letter-spacing:.12em;
+    cursor:pointer;transition:.2s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{background:rgba(28,27,24,.16);color:rgba(244,240,230,.75)}
+  .btn-ghost{
+    background:transparent;color:var(--ink2);border:1px solid var(--line);
+    font-size:12px;padding:11px;letter-spacing:.1em;
+  }
+
+  /* ===== 结算 ===== */
+  .score-box{
+    display:flex;align-items:flex-end;gap:10px;
+    padding:18px 0 16px;border-bottom:1px solid var(--ink);
+  }
+  .score-num{
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:66px;line-height:.9;letter-spacing:-.03em;
+  }
+  .score-unit{font-size:11px;color:var(--ink2);letter-spacing:.14em;padding-bottom:8px}
+  .verdict{
+    font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;
+    margin:16px 0 6px;
+  }
+
+  /* ===== 下料游戏 ===== */
+  .discs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0 14px}
+  .disc{
+    aspect-ratio:1/1;
+    border:1px solid var(--line);border-radius:50%;
+    background:rgba(255,255,255,.45);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    font-family:inherit;color:var(--ink);cursor:pointer;transition:.2s;
+    padding:4px;
+  }
+  .disc .ico{font-family:"Noto Serif SC",serif;font-weight:600;font-size:20px;line-height:1;color:var(--ink)}
+  .disc.done .ico{color:var(--paper)}
+  .disc .nm{font-size:10.5px;letter-spacing:.04em;color:var(--ink2)}
+  .disc.done{
+    background:var(--green);border-color:var(--green);
+    color:var(--paper);
+  }
+  .disc.done .nm{color:rgba(244,240,230,.82)}
+  .disc.bad{animation:shake .38s}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-5px) rotate(-2deg)}
+    50%{transform:translateX(5px) rotate(2deg)}
+    80%{transform:translateX(-3px)}
+  }
+  .fb{
+    min-height:42px;font-size:12px;line-height:1.7;color:var(--ink2);
+    border-left:2px solid var(--red);padding-left:10px;
+  }
+
+  .bowl-wrap{display:flex;justify-content:center;padding:6px 0 2px}
+  .stars{display:flex;justify-content:center;gap:6px;font-size:15px;color:var(--red);letter-spacing:.1em;margin:10px 0 4px}
+
+  .foot-note{
+    font-family:var(--mono);font-size:9px;color:rgba(90,86,76,.75);
+    letter-spacing:.04em;line-height:1.7;margin-top:14px;
+    border-top:1px dashed var(--line);padding-top:10px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="head-line">
+      <span id="headTitle">红河州 2026 年网评大赛</span>
+      <span class="p" id="headPage">01 / 10</span>
+    </div>
+    <div class="prog"><i id="progBar" style="width:10%"></i></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+/* ===== 数据 ===== */
+var ORIGINS = [
+  { id:'yuanyang', name:'元阳 · 梯田红米', alt:'海拔 1800 m', dist:120, h:3.0, cost:18, loss:10,
+    desc:'距蒙自 120 公里，山路多弯', tags:['世界遗产','民族共耕'] },
+  { id:'mengzi',   name:'蒙自 · 坝区稻',   alt:'海拔 1300 m', dist:15,  h:0.5, cost:6,  loss:2,
+    desc:'距城 15 公里，出门就上高速', tags:['就近加工','产业规模'] },
+  { id:'lvchun',   name:'绿春 · 高山红米', alt:'海拔 1600 m', dist:200, h:5.0, cost:26, loss:16,
+    desc:'距蒙自 200 公里，山高路远', tags:['南部振兴','生态种植'] }
+];
+
+var ROUTES = [
+  { id:'highway', name:'高速直达', desc:'弥蒙高速，全程不停', d:40, h:0.5, cost:8,  loss:2,
+    note:'快，是最朴素的开放。' },
+  { id:'port',    name:'口岸转关', desc:'河口口岸，国际多边通关', d:90, h:2.5, cost:14, loss:7,
+    note:'你把货送过了关，也把山门推开了。' },
+  { id:'cold',    name:'冷链专线', desc:'全程 0–4℃ 恒温', d:45, h:0.8, cost:22, loss:-2,
+    note:'冷，是另一种热。损耗降下来，碳也降下来。' }
+];
+
+var GATES = [
+  { id:'road',  name:'公路直送', desc:'门到门，一车到底', h:1.2, cost:0,  loss:4,
+    note:'路修到哪，价就抬到哪。' },
+  { id:'rail',  name:'中越铁路', desc:'准轨大宗，一列顶几十车', h:-0.6, cost:10, loss:1,
+    note:'一列车的账，比一车货的账好看。' },
+  { id:'water', name:'红河水运', desc:'水陆联运，慢但便宜', h:1.5, cost:6, loss:5,
+    note:'水慢，可慢有慢的算法。' }
+];
+
+var DISHES = [
+  { id:'egg',    ico:'蛋', nm:'鹌鹑蛋' },
+  { id:'meat',   ico:'肉', nm:'生肉片' },
+  { id:'tofu',   ico:'皮', nm:'豆腐皮' },
+  { id:'veg',    ico:'菜', nm:'豌豆尖' },
+  { id:'noodle', ico:'线', nm:'米线' },
+  { id:'chrys',  ico:'菊', nm:'菊花瓣' }
+];
+var ORDER = ['egg','meat','tofu','veg','noodle','chrys'];
+
+var state = {
+  idx:0,
+  origin:null, route:null, gate:null,
+  done:[], wrong:0,
+  finished:false
+};
+
+var TOTAL = 10;
+
+/* ===== 计算 ===== */
+function calc(){
+  var o = find(ORIGINS, state.origin);
+  var r = find(ROUTES, state.route);
+  var g = find(GATES, state.gate);
+  if(!o || !r || !g) return null;
+  var km    = o.dist + r.d + (g.d || 0);
+  var hours = Math.round((o.h + r.h + g.h) * 10) / 10;
+  var loss  = Math.max(0, o.loss + r.loss + g.loss);
+  var cost  = o.cost + r.cost + g.cost;
+  var fresh = 100 - loss;
+  var costScore = Math.max(0, 100 - cost * 1.5);
+  var bonus = (state.route === 'port' ? 7 : 0)
+            + (state.gate === 'rail' ? 7 : 0)
+            + (state.route === 'cold' ? 5 : 0);
+  var score = Math.min(98, Math.round(fresh * 0.62 + costScore * 0.38 + bonus));
+  return { km:km, hours:hours, loss:loss, cost:cost,
+           freight:Math.round(cost * 13), fresh:fresh, score:score };
+}
+function verdict(s){
+  if(s >= 85) return { t:'一碗好米线', d:'账算得漂亮，火候也没落下。' };
+  if(s >= 70) return { t:'过得了关',   d:'能出山，但还有一段路可以省。' };
+  return { t:'汤还有点浑', d:'路选贵了，鲜度也走掉了。' };
+}
+function find(arr, id){
+  for(var i=0;i<arr.length;i++){ if(arr[i].id === id) return arr[i]; }
+  return null;
+}
+
+/* ===== 各屏 ===== */
+function scCover(){
+  return ''
+  + '<div class="screen">'
+  +   '<div class="kicker"><span>网评 · H5 和海报评论</span><span>No.06</span></div>'
+  +   '<h1 class="title">一碗米线<br>的来路</h1>'
+  +   '<p class="sub">从一片梯田，到一只碗</p>'
+  +   '<div class="info">'
+  +     '<div class="row"><span class="k">品名</span><span class="v">过桥米线（生烫）</span></div>'
+  +     '<div class="row"><span class="k">原料</span><span class="v">梯田红米 · 山地蔬菜</span></div>'
+  +     '<div class="row"><span class="k">产地</span><span class="v">云南 · 红河</span></div>'
+  +     '<div class="row"><span class="k">工艺</span><span class="v">一碗一烫，三分钟</span></div>'
+  +     '<div class="row em"><span class="k">在途</span><span class="v">你说了算</span></div>'
+  +   '</div>'
+  +   '<div class="barcode-wrap">'
+  +     '<div style="flex:1"><div class="barcode"></div>'
+  +       '<div class="barcode-num">6 971202 611 000</div></div>'
+  +     '<div class="seal">红河<br>原产</div>'
+  +   '</div>'
+  +   '<p class="small" style="margin-top:22px">这一碗要走多远、花多少钱、剩几分鲜，<br>取决于你接下来做的三个选择。</p>'
+  + '</div>';
+}
+
+function scIntro(){
+  return ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>00</span><span class="en">HOW TO PLAY</span></div>'
+  +   '<h2 class="h2">先选路，<br>再下一碗。</h2>'
+  +   '<p class="body">往前推一百年，一碗米线走不出蒙自城。今天它能走进任何一个城市的早餐桌，靠的不是厨艺，是通道。</p>'
+  +   '<div class="hr"></div>'
+  +   '<div class="row"><span class="k">01</span><span class="v">选一片田 · 米从哪来</span></div>'
+  +   '<div class="row"><span class="k">02</span><span class="v">选一条路 · 怎么出山</span></div>'
+  +   '<div class="row"><span class="k">03</span><span class="v">过一道关 · 谁给它放行</span></div>'
+  +   '<div class="hr"></div>'
+  +   '<p class="small">三个选择做完，会给你一张账：里程、在途、成本、鲜度。<br>最后一步，你亲手把它下成一碗。</p>'
+  + '</div>';
+}
+
+function scOrigin(){
+  var h = ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>01</span><span class="en">ORIGIN · 原料溯源</span></div>'
+  +   '<h2 class="h2">米从哪片田来</h2>';
+  for(var i=0;i<ORIGINS.length;i++){
+    var o = ORIGINS[i];
+    var on = state.origin === o.id ? ' on' : '';
+    h += '<button class="card' + on + '" data-origin="' + o.id + '">'
+      +    '<span class="card-top"><span class="card-name">' + o.name + '</span>'
+      +    '<span class="card-meta">' + o.alt + '</span></span>'
+      +    '<span class="card-desc">' + o.desc + '</span>'
+      +    '<span class="card-tags">';
+    for(var j=0;j<o.tags.length;j++){ h += '<span class="tag">' + o.tags[j] + '</span>'; }
+    h += '</span></button>';
+  }
+  h += '<div class="foot-note">红米是梯田的老品种，亩产低、价高、味道厚。<br>它贵，不是因为它好，是因为它难运。</div>';
+  h += '</div>';
+  return h;
+}
+
+function scRoute(){
+  var h = ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>02</span><span class="en">ROUTE · 出山的路</span></div>'
+  +   '<h2 class="h2">怎么把这车米<br>送出去</h2>';
+  for(var i=0;i<ROUTES.length;i++){
+    var r = ROUTES[i];
+    var on = state.route === r.id ? ' on' : '';
+    h += '<button class="card' + on + '" data-route="' + r.id + '">'
+      +    '<span class="card-top"><span class="card-name">' + r.name + '</span>'
+      +    '<span class="card-meta">+' + r.d + ' km</span></span>'
+      +    '<span class="card-desc">' + r.desc + '</span>'
+      +    '<span class="card-tags"><span class="tag">成本 +' + r.cost + '</span>'
+      +    '<span class="tag">鲜度 ' + (r.loss > 0 ? '-' + r.loss : '+' + Math.abs(r.loss)) + '%</span></span>'
+      +    '</button>';
+  }
+  h += '<div class="foot-note">绕路不一定慢，直路不一定省。<br>口岸多绕 90 公里，多出的那一关是给外销准备的。</div>'
+  +  '</div>';
+  return h;
+}
+
+function scGate(){
+  var h = ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>03</span><span class="en">GATE · 过哪一道关</span></div>'
+  +   '<h2 class="h2">最后一道关</h2>';
+  for(var i=0;i<GATES.length;i++){
+    var g = GATES[i];
+    var on = state.gate === g.id ? ' on' : '';
+    h += '<button class="card' + on + '" data-gate="' + g.id + '">'
+      +    '<span class="card-top"><span class="card-name">' + g.name + '</span>'
+      +    '<span class="card-meta">' + (g.h > 0 ? '+' : '') + g.h + ' h</span></span>'
+      +    '<span class="card-desc">' + g.desc + '</span>'
+      +    '<span class="card-tags"><span class="tag">成本 +' + g.cost + '</span>'
+      +    '<span class="tag">鲜度 -' + g.loss + '%</span></span>'
+      +    '</button>';
+  }
+  h += '<div class="foot-note">通关快一小时，山里的米就多一分议价权。</div>'
+  +  '</div>';
+  return h;
+}
+
+function scBill(){
+  var c = calc();
+  var o = find(ORIGINS, state.origin);
+  var r = find(ROUTES, state.route);
+  var g = find(GATES, state.gate);
+  if(!o || !r || !g){ state.idx = 2; return scOrigin(); }
+  var v = verdict(c.score);
+  return ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>04</span><span class="en">THE BILL · 这一碗的账</span></div>'
+  +   '<h2 class="h2" style="margin-bottom:6px">' + o.name.split(' · ')[0] + '的米，走' + r.name + '</h2>'
+  +   '<p class="small">产地 ' + o.name + ' ／ 通道 ' + g.name + '</p>'
+  +   '<div class="barcode-wrap" style="margin-top:18px">'
+  +     '<div style="flex:1"><div class="barcode"></div>'
+  +       '<div class="barcode-num">' + c.km + ' KM · ' + c.hours + ' H · ' + c.freight + ' Y/T</div></div>'
+  +   '</div>'
+  +   '<div class="info" style="margin-top:20px">'
+  +     '<div class="row"><span class="k">里程</span><span class="v">' + c.km + ' 公里</span></div>'
+  +     '<div class="row"><span class="k">在途</span><span class="v">' + c.hours + ' 小时</span></div>'
+  +     '<div class="row"><span class="k">每吨运费</span><span class="v">' + c.freight + ' 元</span></div>'
+  +     '<div class="row"><span class="k">鲜度损耗</span><span class="v">' + c.loss + ' %</span></div>'
+  +     '<div class="row em"><span class="k">综合评分</span><span class="v">' + c.score + ' / 100</span></div>'
+  +   '</div>'
+  +   '<div class="score-box">'
+  +     '<span class="score-num">' + c.score + '</span>'
+  +     '<span class="score-unit">SCORE</span>'
+  +   '</div>'
+  +   '<p class="verdict">' + v.t + '</p>'
+  +   '<p class="body" style="margin-top:4px">' + v.d + ' ' + r.note + '</p>'
+  +   '<div class="foot-note">数据为示意口径，用于呈现链路逻辑；<br>真实数值以统计部门与口岸公布为准。</div>'
+  + '</div>';
+}
+
+function scThesis(n, en, title, body, line){
+  return ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>0' + n + '</span><span class="en">' + en + '</span></div>'
+  +   '<h2 class="h2">' + title + '</h2>'
+  +   '<p class="body">' + body + '</p>'
+  +   '<div class="hr-d"></div>'
+  +   '<p class="lead" style="font-family:\'Noto Serif SC\',serif;font-weight:600;color:var(--red)">' + line + '</p>'
+  + '</div>';
+}
+
+function scGame(){
+  var h = ''
+  + '<div class="screen">'
+  +   '<div class="sec-head"><span>09</span><span class="en">THE LAST STEP · 下料</span></div>'
+  +   '<h2 class="h2">顺序对了，<br>才叫过桥</h2>';
+
+  if(!state.finished){
+    h += '<p class="body">汤是滚的，碗是烫的。六碟配料，按老规矩依次下碗——<strong>先下的要烫熟，后下的要留脆</strong>。下错一步，汤就浑一层。</p>'
+      +  '<div class="discs" id="discs">';
+    for(var i=0;i<DISHES.length;i++){
+      var d = DISHES[i];
+      var done = state.done.indexOf(d.id) >= 0;
+      h += '<button class="disc' + (done ? ' done' : '') + '" data-dish="' + d.id + '">'
+        +    '<span class="ico">' + d.ico + '</span>'
+        +    '<span class="nm">' + (done ? '已下' : d.nm) + '</span>'
+        +    '</button>';
+    }
+    h += '</div>'
+      +  '<div class="fb" id="fb">已下 ' + state.done.length + ' / 6 碟。第一步该放什么？</div>';
+  } else {
+    var star = state.wrong === 0 ? '★★★★★' : state.wrong <= 2 ? '★★★★☆' : '★★★☆☆';
+    h += '<div class="bowl-wrap">'
+      +  '<svg width="172" height="108" viewBox="0 0 168 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="一碗米线">'
+      +    '<path d="M12 40c0 27 30 47 72 47s72-20 72-47" fill="#FBF7EC" stroke="#1C1B18" stroke-width="3" stroke-linejoin="round"/>'
+      +    '<path d="M62 24c-7-9 7-11 0-20" stroke="#1C1B18" stroke-width="1.4" opacity=".28" fill="none"/>'
+      +    '<path d="M88 22c-7-9 7-11 0-20" stroke="#1C1B18" stroke-width="1.4" opacity=".2" fill="none"/>'
+      +    '<ellipse cx="84" cy="40" rx="72" ry="15" fill="#E9C98A" stroke="#1C1B18" stroke-width="3"/>'
+      +    '<path d="M24 36c7-5 15-5 22 0s15 5 22 0 15-5 22 0 15 5 22 0 15-5 22 0" stroke="#FFFFFF" stroke-width="2.2" opacity=".9" fill="none"/>'
+      +    '<path d="M28 44c8 4 16 4 24 0s16-4 24 0 16 4 24 0 16-4 24 0" stroke="#FDFBF4" stroke-width="1.8" opacity=".7" fill="none"/>'
+      +    '<ellipse cx="56" cy="35" rx="9.5" ry="4.6" fill="#C0554A"/>'
+      +    '<ellipse cx="112" cy="43" rx="7.5" ry="3.8" fill="#6E8F5E"/>'
+      +    '<circle cx="86" cy="43" r="3" fill="#E3B23C"/>'
+      +    '<circle cx="98" cy="37" r="2.3" fill="#E3B23C"/>'
+      +  '</svg>'
+      +  '</div>'
+      +  '<div class="stars">' + star + '</div>'
+      +  '<p class="verdict" style="text-align:center;margin-top:2px">'
+      +  (state.wrong === 0 ? '一碗到位，火候刚好' : state.wrong <= 2 ? '成了，只是慢了一点' : '汤浑了些，味道还在')
+      +  '</p>'
+      +  '<p class="small" style="text-align:center;margin:10px 0 18px">下错 ' + state.wrong + ' 次 · 综合 ' + calc().score + ' 分</p>'
+      +  '<div class="hr"></div>'
+      +  '<p class="body">这一碗里，有梯田的海拔、公路的弯、口岸的章。<br><br>它的成本，是山里人把货送出山的距离；它的味道，是几个民族在同一坡上分水共耕的年头。<br><br>所谓“四向发力”，落到碗里，就是这一口。</p>'
+      +  '<div class="foot-note">红河州 2026 年网评大赛 · H5 和海报评论参赛作品</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ===== 渲染 ===== */
+function screenHTML(){
+  switch(state.idx){
+    case 0: return scCover();
+    case 1: return scIntro();
+    case 2: return scOrigin();
+    case 3: return scRoute();
+    case 4: return scGate();
+    case 5: return scBill();
+    case 6: return scThesis(6,'OPENNESS · 沿边开放',
+              '国门不是尽头',
+              '红河是云南唯一“既处滇中、又是沿边”的州。一碗米线要出山，靠的不是一条路，是一整套通道——口岸、铁路、冷链仓、分拨中心。货物通关快一小时，山里的米就多一分议价权；通道便宜一分钱，田里的收成才能多卖一程。沿边开放示范区，落到碗里，就是这个数。',
+              '沿边不等于末梢。');
+    case 7: return scThesis(7,'GREEN · 绿色低碳',
+              '省下的损耗<br>就是减下来的碳',
+              '一车米洒在路上，不叫浪费，叫排放。冷链、仓储、多式联运，把损耗率压下去，等于把碳排下去。红河的绿色低碳示范区，不只写在文件里，也写在这条链路的每一度电、每一公里空驶里。',
+              '绿水青山要变现，先得把货完好地送到。');
+    case 8: return scThesis(8,'UNITY · 民族团结',
+              '一片田，<br>几个民族一起种',
+              '元阳的梯田不是一个人修的。哈尼、彝、苗、瑶在同一坡上分水、共耕、同收，几百年调出来的不只是水规，还有这碗饭的底味。民族团结进步示范区，说到底，是一起把日子过成一桌饭。',
+              '一桌人吃，才叫宴。');
+    case 9: return scGame();
+  }
+  return '';
+}
+
+function footHTML(){
+  var b = '';
+  switch(state.idx){
+    case 0: b = '<button class="btn" data-go="1"><span>开始这一碗</span><span>→</span></button>'; break;
+    case 1: b = '<button class="btn" data-go="2"><span>选一片田</span><span>→</span></button>'; break;
+    case 2: b = '<button class="btn" data-go="3" ' + (state.origin?'':'disabled') + '><span>下一步 · 选一条路</span><span>→</span></button>'; break;
+    case 3: b = '<button class="btn" data-go="4" ' + (state.route?'':'disabled') + '><span>下一步 · 过一道关</span><span>→</span></button>'; break;
+    case 4: b = '<button class="btn" data-go="5" ' + (state.gate?'':'disabled') + '><span>出账</span><span>→</span></button>'; break;
+    case 5: b = '<button class="btn" data-go="6"><span>这笔账说明了什么</span><span>→</span></button>'; break;
+    case 6: b = '<button class="btn" data-go="7"><span>还有一层</span><span>→</span></button>'; break;
+    case 7: b = '<button class="btn" data-go="8"><span>还有一层</span><span>→</span></button>'; break;
+    case 8: b = '<button class="btn" data-go="9"><span>最后一步 · 下一碗</span><span>→</span></button>'; break;
+    case 9:
+      if(state.finished){
+        b = '<button class="btn btn-ghost" data-reset="1"><span>换一条路，再下一碗</span></button>';
+      }else{
+        b = '<button class="btn" disabled><span>把六碟下完</span></button>';
+      }
+      break;
+  }
+  return b;
+}
+
+function render(){
+  var stage = document.getElementById('stage');
+  stage.innerHTML = screenHTML();
+  stage.scrollTop = 0;
+  document.getElementById('foot').innerHTML = footHTML();
+  document.getElementById('headPage').textContent =
+    (state.idx + 1 < 10 ? '0' : '') + (state.idx + 1) + ' / ' + TOTAL;
+  document.getElementById('progBar').style.width = ((state.idx + 1) / TOTAL * 100) + '%';
+}
+
+/* ===== 交互 ===== */
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-go],[data-origin],[data-route],[data-gate],[data-dish],[data-reset]') : null;
+  if(!t) return;
+
+  if(t.hasAttribute('data-go')){
+    var n = parseInt(t.getAttribute('data-go'), 10);
+    state.idx = n;
+    render();
+    return;
+  }
+  if(t.hasAttribute('data-reset')){
+    state.origin = null; state.route = null; state.gate = null;
+    state.done = []; state.wrong = 0; state.finished = false;
+    state.idx = 2; render();
+    return;
+  }
+  if(t.hasAttribute('data-origin')){
+    state.origin = t.getAttribute('data-origin'); render(); return;
+  }
+  if(t.hasAttribute('data-route')){
+    state.route = t.getAttribute('data-route'); render(); return;
+  }
+  if(t.hasAttribute('data-gate')){
+    state.gate = t.getAttribute('data-gate'); render(); return;
+  }
+  if(t.hasAttribute('data-dish')){
+    var id = t.getAttribute('data-dish');
+    if(state.done.indexOf(id) >= 0) return;
+    var need = ORDER[state.done.length];
+    if(id === need){
+      state.done.push(id);
+      if(state.done.length === 6){ state.finished = true; }
+      render();
+      var fb = document.getElementById('fb');
+      if(fb){
+        if(state.done.length === 6){
+          fb.textContent = '六碟下完，汤色正亮。';
+        }else{
+          fb.textContent = '对，接着放 ' + DISHES.filter(function(d){return d.id === ORDER[state.done.length];})[0].nm + '。';
+        }
+      }else{
+        window.scrollTo(0,0);
+      }
+    }else{
+      state.wrong++;
+      t.classList.add('bad');
+      var fb2 = document.getElementById('fb');
+      if(fb2){
+        fb2.textContent = '顺序不对，汤浑了一层。（下错 ' + state.wrong + ' 次）先想一想：哪样是生的，得靠滚汤烫熟？';
+      }
+      setTimeout(function(){ t.classList.remove('bad'); }, 400);
+    }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
